@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 28% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 215 25% 11%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 215 25% 13%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 174 72% 46%;
+    --primary-foreground: 215 28% 7%;
+
+    --secondary: 215 20% 16%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 215 18% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 215 20% 18%;
+    --accent-foreground: 210 20% 90%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 174 72% 46%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 215 30% 9%;
+    --sidebar-foreground: 215 15% 65%;
+    --sidebar-primary: 174 72% 46%;
+    --sidebar-primary-foreground: 215 28% 7%;
+    --sidebar-accent: 215 20% 14%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 215 20% 15%;
+    --sidebar-ring: 174 72% 46%;
+
+    /* Status colors */
+    --status-critical: 0 72% 51%;
+    --status-critical-foreground: 0 0% 100%;
+    --status-high: 38 92% 50%;
+    --status-high-foreground: 38 92% 10%;
+    --status-medium: 48 96% 53%;
+    --status-medium-foreground: 48 96% 10%;
+    --status-low: 142 71% 45%;
+    --status-low-foreground: 142 71% 10%;
+    --status-safe: 174 72% 46%;
+    --status-safe-foreground: 174 72% 10%;
+
+    /* Chart colors */
+    --chart-1: 174 72% 46%;
+    --chart-2: 217 91% 60%;
+    --chart-3: 142 71% 45%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 0 72% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Scrollbar styling for dark theme */
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+}
+
+@layer utilities {
+  .ticker-scroll {
+    animation: ticker-scroll 60s linear infinite;
+  }
+
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
